@@ -1,257 +1,331 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1116" />
-  <meta name="description" content="M-Pesa Twin is an AI-powered financial and life co-pilot concept by Faith Nyamai, built for everyday Kenyans." />
-  <title>M-Pesa Twin | AI Financial &amp; Life Co-Pilot Concept</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1116">
+  <meta name="description" content="M-Pesa Twin is an AI-powered financial and life co-pilot concept by Faith Nyamai, built for everyday Kenyans.">
+  <title>M-Pesa Twin | Concept &amp; Prototype</title>
   <style>
-    :root { color-scheme: dark; --saf-green: #43b02a; --page-bg: #0b1116; }
-    html { scroll-behavior: smooth; }
-    body { font-family: "Plus Jakarta Sans", sans-serif; background: var(--page-bg); color: #f8fafc; }
-    .saf-green { background-color: var(--saf-green); }
-    .saf-green-text { color: var(--saf-green); }
-    .phone-frame { width: 380px; max-width: 100%; border: 10px solid #1e293b; border-radius: 38px; background: #0f172a; box-shadow: 0 25px 50px -12px rgba(67,176,42,.25); }
-    button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #86efac; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    :root{color-scheme:dark;--bg:#0b1116;--panel:#111a21;--panel2:#17232c;--line:#263640;--muted:#a3b2bb;--green:#43b02a;--green2:#176b36;--white:#f7faf8;--amber:#f5b942;--red:#fb7185}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #86efac;outline-offset:3px}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.site-header{position:sticky;top:0;z-index:10;background:#080e13ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px 0}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:44px;height:44px;border-radius:14px;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:21px}.brand h1{font-size:18px;line-height:1.2;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:11px}.notice{font-size:12px;color:#c3d0d5}.main{padding:28px 0 60px}.tabbar{display:flex;gap:8px;overflow-x:auto;padding:5px;margin:0 0 28px;border:1px solid var(--line);background:#0d151b;border-radius:16px}.tab{white-space:nowrap;border:0;border-radius:11px;padding:12px 17px;color:#cad4d8;background:transparent;font-weight:750}.tab[aria-selected="true"]{background:var(--green);color:white;box-shadow:0 5px 18px #43b02a33}.tab-panel[hidden]{display:none}.demo-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.85fr);gap:30px;align-items:start}.left-column{display:grid;gap:20px}.eyebrow{display:inline-block;border:1px solid #28643a;color:#a6f2ae;background:#0d2818;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.intro h2{font-size:clamp(30px,5vw,47px);line-height:1.1;letter-spacing:-.04em;margin:15px 0}.green{color:#70d95c}.intro p{color:#cad4d8;max-width:680px;margin:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.card h3{margin:0 0 8px;font-size:16px}.card p{margin:0;color:var(--muted)}.field-label{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px}select,input{width:100%;border:1px solid #344650;border-radius:11px;background:#0c141a;color:white;padding:12px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.btn{border:0;border-radius:11px;padding:11px 15px;background:#26353e;color:white;font-weight:800}.btn:hover{filter:brightness(1.15)}.btn-green{background:var(--green)}.btn-small{font-size:12px;padding:8px 11px}.btn-outline{background:transparent;border:1px solid #52646e}.help{font-size:12px!important;color:#8fa0a9!important;margin-top:8px!important}.voice-card,.command-card{display:grid;gap:13px}.mic{width:100%;padding:14px}.status{border:1px solid #344650;background:#0c141a;border-radius:12px;padding:11px;color:#d2dde1;font-size:13px;min-height:45px}.toggle-line{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#d7e0e3}.toggle-line input{width:auto;margin:4px 0 0;accent-color:var(--green)}.auth-box{padding:13px;border:1px dashed #475862;border-radius:13px;background:#0e171d;display:grid;gap:9px}.auth-status{font-size:12px;color:#a8e8a7}.samples{display:grid;gap:9px}.samples-title{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:800;margin:0}.sample{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;color:white}.sample:hover,.phone-action:hover{border-color:#59c341;background:#15251c}.sample small{display:block;color:var(--muted);font-size:11px}.reset{background:none;border:0;color:#aab8bf;text-decoration:underline;font-size:12px;padding:6px 0}.phone-sticky{position:sticky;top:104px;display:flex;justify-content:center}.phone{width:390px;max-width:100%;border:9px solid #24313a;border-radius:38px;background:#0f1720;padding:17px;box-shadow:0 22px 65px #43b02a24;display:grid;gap:14px}.phone-top{display:flex;justify-content:space-between;color:#91a1a9;font-size:11px}.profile{display:flex;justify-content:space-between;align-items:center}.profile p{margin:0;color:var(--muted);font-size:11px}.profile h3{margin:2px 0 0}.avatar{border-radius:50%;background:#21392a;padding:9px}.balance{background:linear-gradient(135deg,#237c35,var(--green));padding:16px;border-radius:16px}.balance small{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.09em}.balance strong{display:block;font-size:29px;line-height:1.35}.balance-note{font-size:11px;opacity:.85}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.phone-action{border:1px solid #2b3a43;background:#17232c;color:#eef6f1;border-radius:13px;min-height:77px;padding:9px 5px;font-weight:750;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.phone-action .icon{font-size:21px}.assistant{background:#17232c;border:1px solid #2b3a43;border-radius:14px;padding:12px}.assistant b{color:#84e078;font-size:11px}.assistant p{margin:5px 0 0;font-size:12px;color:#d3dfe2}.vaults{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.vault{background:#101a21;border:1px solid #293943;border-radius:10px;padding:8px;font-size:10px;color:var(--muted)}.vault strong{display:block;color:#fff;font-size:12px}.section-title{font-size:clamp(28px,4vw,40px);margin:10px 0}.lead{color:#bac8cd;max-width:760px}.timeline{display:grid;gap:13px;margin-top:25px}.time-card{display:grid;grid-template-columns:100px 1fr;gap:16px;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--panel)}.time{font-size:15px;font-weight:900;color:#8ee77e}.time-card h3{margin:0 0 5px}.time-card p{margin:0;color:#b8c5cb}.tag{display:inline-block;margin-top:10px;border-radius:999px;padding:4px 9px;background:#193022;color:#a9ef9a;font-size:11px;font-weight:750}.metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:24px}.metric{background:linear-gradient(145deg,#15221d,#111a21 60%);border:1px solid #2b4635;border-radius:17px;padding:20px}.metric .metric-icon{font-size:24px}.metric h3{margin:8px 0 6px}.metric p{color:#bac8cd;margin:0}.metric strong{color:#8ce879}.pitch{margin-top:20px;background:linear-gradient(120deg,#143821,#12202a);border:1px solid #3e7448;border-radius:20px;padding:24px}.pitch h3{font-size:22px;margin:0 0 8px}.pitch p{color:#d4e2d7}.pitch .contact{font-weight:800;color:#9beb88}.footer{border-top:1px solid var(--line);color:#92a2a9;font-size:11px;padding:22px 0}.toast{position:fixed;inset:0;z-index:30;background:#03090bd9;display:grid;place-items:center;padding:20px}.toast[hidden]{display:none}.receipt{width:min(390px,100%);background:#111c23;border:1px solid #4b6a52;border-radius:22px;padding:22px;box-shadow:0 25px 80px #000b}.receipt-icon{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#174d2a;color:#9af18a;font-size:27px}.receipt h2{margin:12px 0 5px}.receipt p{color:#c3d0d5}.receipt-meta{font-size:12px;color:#93a5ac}.receipt-actions{display:flex;gap:9px;margin-top:17px}.receipt-actions button{flex:1}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:850px){.demo-grid{grid-template-columns:1fr}.phone-sticky{position:static;grid-row:1}.phone{width:450px}.metric-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:540px){.wrap{width:min(100% - 22px,1120px)}.notice{display:none}.brand p{max-width:250px}.tab{padding:10px 12px;font-size:12px}.metric-grid{grid-template-columns:1fr}.time-card{grid-template-columns:1fr;gap:5px}.phone{border-width:7px;padding:13px}.row.stack-mobile{align-items:stretch;flex-direction:column}.row.stack-mobile .btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-10">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3" aria-label="M-Pesa Twin home">
-        <div class="w-10 h-10 rounded-xl saf-green flex items-center justify-center font-extrabold text-white text-lg">M</div>
-        <div><h1 class="font-extrabold text-lg">M-Pesa <span class="saf-green-text">Twin</span></h1><p class="text-xs text-slate-400">Concept &amp; Prototype built by Faith Nyamai • For Everyday Kenyans</p></div>
-      </a>
-      <span class="text-xs text-slate-400">Interactive demo • No real payments</span>
-    </div>
-  </header>
-  <main id="top" class="flex-1 max-w-6xl mx-auto w-full px-4 py-8">
-    <section class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="inline-block px-3 py-1 rounded-full bg-emerald-950 border border-emerald-700/50 text-emerald-400 text-xs font-bold uppercase">Interactive Prototype • My OneApp Integration</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">Speak Sheng, Swahili, or English. <span class="saf-green-text">Your Money Obeys.</span></h2>
-        <p class="text-slate-300 leading-relaxed">Try a voice prompt or type a request. This prototype simulates everyday money tasks; it does not make real payments or investments.</p>
-        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-          <label for="voice-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400">Assistant voice</label>
-          <select id="voice-select" class="w-full rounded-xl bg-slate-800 border border-slate-700 px-3 py-3 text-sm text-white">
-            <option value="preset-faith">1. Faith — Warm Kenyan Female</option><option value="preset-classic">2. M-Pesa Classic — Clear Neutral</option><option value="preset-baraka">3. Baraka — Deep Male</option>
-          </select>
-          <p class="text-xs text-slate-500">Available device voices are added when your browser provides them.</p>
-          <button type="button" id="test-voice" class="px-4 py-2.5 rounded-xl bg-slate-700 text-white font-bold text-sm">Test Voice</button>
-        </div>
-
-        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400" for="speak-to-mpesa">Speak to M-Pesa</label>
-          <button type="button" id="speak-to-mpesa" class="w-full px-4 py-3 rounded-xl saf-green hover:brightness-110 text-white font-bold text-sm transition">🎙️ Speak to M-Pesa</button>
-          <div id="mic-status" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-sm text-slate-200" role="status" aria-live="polite">Tap the microphone to give a voice command.</div>
-          <form id="command-form" class="space-y-2">
-            <label for="command-input" class="block text-xs font-bold uppercase tracking-wider text-slate-400">Or type a command</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="command-input" class="min-w-0 flex-1 rounded-xl bg-slate-800 border border-slate-700 px-3 py-3 text-sm text-white placeholder:text-slate-500" type="text" placeholder="Or type any command (e.g., Tuma 500 kwa Mama)..." autocomplete="off" />
-              <button type="submit" class="px-5 py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm">Send</button>
+<body>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="M-Pesa Twin home"><span class="brand-mark">M</span><span><h1>M-Pesa <span class="green">Twin</span></h1><p>Concept &amp; Prototype built by Faith Nyamai • For Everyday Kenyans</p></span></a>
+    <span class="notice">Interactive demo • No real payments</span>
+  </div></header>
+  <main id="top" class="wrap main">
+    <nav class="tabbar" role="tablist" aria-label="M-Pesa Twin sections">
+      <button class="tab" id="tab-demo" role="tab" aria-selected="true" aria-controls="panel-demo">1. Live App Demo</button>
+      <button class="tab" id="tab-reality" role="tab" aria-selected="false" aria-controls="panel-reality" tabindex="-1">2. 24-Hr Reality</button>
+      <button class="tab" id="tab-revenue" role="tab" aria-selected="false" aria-controls="panel-revenue" tabindex="-1">3. Revenue &amp; Pitch</button>
+    </nav>
+    <section class="tab-panel" id="panel-demo" role="tabpanel" aria-labelledby="tab-demo">
+      <div class="demo-grid">
+        <div class="left-column">
+          <section class="intro"><span class="eyebrow">Interactive Prototype • My OneApp Integration</span><h2>Speak Sheng, Swahili, or English.<br><span class="green">Your Money, Your Twin.</span></h2><p>Try a voice prompt or type a request. This prototype simulates everyday money tasks; it does not make real payments or investments. Voice payments are protected by a demo voiceprint phrase or backup PIN.</p></section>
+          <section class="card"><label class="field-label" for="voice-select">Assistant voice</label><select id="voice-select"><option value="preset-faith">1. Faith — Warm Kenyan Female</option><option value="preset-classic">2. M-Pesa Classic — Clear Neutral</option><option value="preset-baraka">3. Baraka — Warm Kenyan Male</option></select><p class="help">Available device voices are added when your browser provides them.</p><button type="button" id="test-voice" class="btn btn-small" style="margin-top:12px">Test Voice</button></section>
+          <section class="card voice-card">
+            <div><label class="field-label" for="speak-to-mpesa">Speak to M-Pesa</label><button type="button" id="speak-to-mpesa" class="btn btn-green mic">🎙️ Speak to M-Pesa</button></div>
+            <div id="mic-status" class="status" role="status" aria-live="polite">Tap the microphone to give a voice command. Say “unlock Twin” first to authorize payments.</div>
+            <div class="auth-box" aria-label="Voiceprint unlock controls">
+              <label class="toggle-line"><input id="voiceprint-toggle" type="checkbox" checked><span><strong>Voiceprint Unlock enabled</strong><br><span class="help">When enabled, say the passphrase “unlock Twin” or “Faith Nyamai” before a payment. Turning this off disables phrase matching but never bypasses the PIN gate.</span></span></label>
+              <div id="lock-status" class="auth-status" role="status" aria-live="polite">🔒 Twin locked — unlock by voice phrase or backup PIN.</div>
+              <label class="field-label" for="backup-pin" style="margin:0">Backup PIN <span style="text-transform:none;letter-spacing:0">(demo PIN: 1234)</span></label>
+              <div class="row stack-mobile"><input id="backup-pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter backup PIN" aria-label="Backup PIN"><button id="pin-unlock" type="button" class="btn btn-small">Unlock with PIN</button><button id="lock-now" type="button" class="btn btn-small btn-outline">Lock</button></div>
             </div>
-          </form>
-          <p class="text-xs text-slate-500">Try “stima”, “fare”, or “split bill”. The assistant will read its reply aloud.</p>
+            <form id="command-form"><label class="field-label" for="command-input">Or type a command</label><div class="row stack-mobile"><input id="command-input" type="text" placeholder="e.g. tuma 250, nunua bundles 100, balance yangu" autocomplete="off"><button type="submit" class="btn">Send</button></div></form>
+            <p class="help">Try “unlock Twin”, “tuma 250”, “weka 500 ya stima”, “Ziidi 300”, “bundles 100”, or “balance”. Speak or type; all transactions are simulated.</p>
+          </section>
+          <section class="samples"><p class="samples-title">1-tap Run ▶ command cards</p>
+            <button type="button" data-command="stima" class="sample"><span><strong>Run ▶ Stima + Ziidi Split</strong><small>Sheng / Swahili • “weka stima”</small></span><span>⚡</span></button>
+            <button type="button" data-command="fare" class="sample"><span><strong>Run ▶ Matatu Fare Vault</strong><small>English • “unlock my fare”</small></span><span>🚌</span></button>
+            <button type="button" data-command="split" class="sample"><span><strong>Run ▶ Pochi Group Split</strong><small>Sheng • “split bill na mabeshte”</small></span><span>🍽️</span></button>
+            <button type="button" data-command="ziidi" class="sample"><span><strong>Run ▶ Ziidi Wealth Sweep</strong><small>Kiswahili • “weka 200 kwa Ziidi”</small></span><span>📈</span></button>
+            <button type="button" id="reset-demo" class="reset">↺ Reset Simulator Balances</button>
+          </section>
+          <section class="card"><h3>Works on Every Phone (Inclusive Design)</h3><p class="help">Voice is optional: use the typed command field, accessible buttons, or backup PIN. Speech recognition requires a supported browser and microphone permission. This concept is not affiliated with or endorsed by Safaricom.</p></section>
         </div>
-
-        <div class="space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Tap a voice prompt to test live:</p>
-          <button type="button" data-command="stima" class="w-full text-left p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-4"><span><span class="text-xs font-bold text-emerald-400">⚡ Utility &amp; Ziidi Split</span><span class="block font-semibold mt-1">“Twin, lipa stima ya 500 na uweke 200 kwa Ziidi.”</span></span><span class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold">Run ▶</span></button>
-          <button type="button" data-command="fare" class="w-full text-left p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-4"><span><span class="text-xs font-bold text-amber-400">🚌 Matatu Commute Shield</span><span class="block font-semibold mt-1">“Unlock fare ya 100 ya Ruaka to CBD.”</span></span><span class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold">Run ▶</span></button>
-          <button type="button" data-command="split" class="w-full text-left p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-4"><span><span class="text-xs font-bold text-sky-400">🍖 Group Bill Autopilot</span><span class="block font-semibold mt-1">“Split bill ya nyama choma KSh 3,200 na mabesht.”</span></span><span class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold">Run ▶</span></button>
-          <button type="button" id="reset-demo" class="text-xs text-slate-400 underline pt-1">↺ Reset Simulator Balances</button>
-        </div>
-        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800"><h3 class="font-bold text-sm">Works on Every Phone (Inclusive Design)</h3><p class="text-xs text-slate-400 mt-1">Voice recognition is provided by your browser. You can always type a request instead.</p></div>
-      </div>
-
-      <div class="lg:col-span-5 flex justify-center lg:sticky lg:top-28">
-        <div id="phone-screen" class="phone-frame p-5 space-y-4" aria-label="Interactive M-Pesa Twin phone simulator">
-          <div class="flex justify-between items-center text-xs text-slate-400"><span class="font-bold text-white">Safaricom</span><span>5G • 100%</span></div>
-          <div class="flex justify-between items-center"><div><p class="text-xs text-slate-400">Habari, Faith Nyamai 👋</p><h3 class="font-extrabold">M-Pesa Twin</h3></div><span class="px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-bold">Active</span></div>
-          <div class="p-4 rounded-2xl saf-green text-white"><p class="text-xs uppercase tracking-wider font-semibold">Available M-Pesa Balance</p><p class="text-3xl font-extrabold mt-1">KSh <span id="bal-mpesa">4,850</span></p><div class="mt-3 pt-3 border-t border-white/20 grid grid-cols-2 gap-2 text-xs font-semibold"><span>🛡️ Fare Vault: KSh <span id="bal-fare">1,500</span></span><span>📈 Ziidi: KSh <span id="bal-ziidi">1,200</span></span></div></div>
-          <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 space-y-2"><span class="text-xs font-bold text-emerald-400">Twin AI Assistant</span><p id="ai-response" class="text-xs text-slate-200 leading-relaxed" aria-live="polite">“Niko ready, Faith! Your KPLC tokens look low for tonight, and your weekly commute fare is safely locked.”</p></div>
-          <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 flex justify-between items-center"><span class="text-xs font-bold">⚡ KPLC token simulator</span><span><b id="bal-kplc">120</b> units</span></div>
-          <div><p class="text-xs font-bold text-slate-400 uppercase mb-2">Recent Twin Actions</p><div id="activity-log" class="space-y-2 max-h-44 overflow-y-auto" aria-live="polite"><div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs"><b>Weekly Fare Shield Locked</b><p class="text-slate-400">Auto-protected every Monday • KSh 1,500</p></div><div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs"><b>Pulse Round-Up Sweep</b><p class="text-slate-400">Moved spare change to Ziidi • +KSh 85</p></div></div></div>
-        </div>
+        <div class="phone-sticky"><section id="phone-screen" class="phone" aria-label="Interactive M-Pesa Twin phone simulator">
+          <div class="phone-top"><span><strong style="color:white">Safaricom</strong> • Twin Demo</span><span>5G • 100%</span></div>
+          <div class="profile"><div><p>Habari, Faith Nyamai 👋</p><h3>M-Pesa Twin</h3></div><span class="avatar">👤</span></div>
+          <div class="balance"><small>Available M-Pesa Balance</small><strong>KSh <span id="bal-mpesa">4,850</span></strong><span class="balance-note">Demo wallet • no real funds</span></div>
+          <div class="actions" aria-label="M-Pesa actions">
+            <button type="button" class="phone-action" data-action="send"><span class="icon">💸</span>Send Money</button>
+            <button type="button" class="phone-action" data-action="lipa"><span class="icon">🛍️</span>Lipa na M-Pesa</button>
+            <button type="button" class="phone-action" data-action="stima"><span class="icon">⚡</span>KPLC Stima</button>
+            <button type="button" class="phone-action" data-action="bundles"><span class="icon">📶</span>Tunukiwa Bundles</button>
+            <button type="button" class="phone-action" data-action="ziidi"><span class="icon">📈</span>Ziidi Wealth</button>
+            <button type="button" class="phone-action" data-action="pochi"><span class="icon">🍲</span>Pochi la Biashara</button>
+          </div>
+          <div class="assistant"><b>✦ Twin AI Assistant</b><p id="ai-response" aria-live="polite">Karibu, Faith! Your demo Twin is ready. Unlock to authorize payments.</p></div>
+          <div class="vaults"><div class="vault">Fare Vault<strong>KSh <span id="bal-fare">1,500</span></strong></div><div class="vault">Ziidi<strong>KSh <span id="bal-ziidi">1,200</span></strong></div><div class="vault">KPLC tokens<strong>KSh <span id="bal-kplc">120</span></strong></div></div>
+          <div><p class="field-label" style="margin-bottom:7px">Recent Twin Actions</p><div id="activity-log" style="display:grid;gap:7px;max-height:150px;overflow:auto" aria-live="polite"><div class="vault">Weekly Fare Shield Locked<strong>Auto-protected every Monday</strong></div><div class="vault">Pulse Round-Up Sweep<strong>Moved spare change to Ziidi • +KSh 85</strong></div></div></div>
+        </section></div>
       </div>
     </section>
+    <section class="tab-panel" id="panel-reality" role="tabpanel" aria-labelledby="tab-reality" hidden>
+      <span class="eyebrow">A day in the life • Nairobi, Kenya</span><h2 class="section-title">24-Hr Reality: M-Pesa Twin in Faith’s day</h2><p class="lead">From the morning commute to the evening chama, a helpful money co-pilot turns small daily decisions into calmer routines. Illustrative scenario only—every transaction below is a concept, not a real payment.</p>
+      <div class="timeline">
+        <article class="time-card"><div class="time">7:00 AM</div><div><h3>Matatu ride &amp; round-ups</h3><p>Faith taps her commute card before boarding. Twin sets aside the day’s fare, rounds up the small change from her planned spend, and gives a quick “uko sawa” balance check before the CBD trip.</p><span class="tag">Fare Vault • Round-up savings</span></div></article>
+        <article class="time-card"><div class="time">9:15 AM</div><div><h3>Hands-free, on the move</h3><p>With her phone tucked away, Faith asks for her balance and gets a spoken response in her selected voice. Voiceprint confirmation protects payment commands when she needs to send money.</p><span class="tag">Voice-first • Secure by design</span></div></article>
+        <article class="time-card"><div class="time">1:00 PM</div><div><h3>Lunch Pochi split</h3><p>Faith pays her share from Pochi la Biashara and asks Twin to split the lunch total across the group. Each person’s share is clear before she confirms; no awkward calculator pass-around.</p><span class="tag">Pochi • Clear group splits</span></div></article>
+        <article class="time-card"><div class="time">4:30 PM</div><div><h3>Bundles before the evening rush</h3><p>Twin notices Faith’s data bundle is running low and surfaces a simple Tunukiwa bundle option with the cost stated aloud. Faith can review and authorize it rather than hunt through menus.</p><span class="tag">Tunukiwa • Informed choice</span></div></article>
+        <article class="time-card"><div class="time">6:30 PM</div><div><h3>Auto-forecasted KPLC tokens</h3><p>Based on Faith’s opted-in routine and previous token purchases, Twin forecasts the household may need KPLC tokens. It suggests a top-up amount and asks for confirmation—no silent debit or real automatic purchase.</p><span class="tag">KPLC • Forecast, then confirm</span></div></article>
+        <article class="time-card"><div class="time">9:00 PM</div><div><h3>Chama check-in &amp; Ziidi yield sweep</h3><p>After her chama contribution, Twin shows what remains available and offers an optional small Ziidi sweep. Faith reviews the amount and estimated yield information before choosing whether to proceed.</p><span class="tag">Chama • Optional Ziidi sweep</span></div></article>
+      </div>
+    </section>
+    <section class="tab-panel" id="panel-revenue" role="tabpanel" aria-labelledby="tab-revenue" hidden>
+      <span class="eyebrow">Safaricom business impact • concept hypotheses</span><h2 class="section-title">Revenue &amp; Pitch</h2><p class="lead">M-Pesa Twin could make daily money management more useful and trustworthy inside My OneApp. These are value hypotheses to validate with research and a controlled pilot—not measured or guaranteed results.</p>
+      <div class="metric-grid">
+        <article class="metric"><span class="metric-icon">🔁</span><h3>Transaction Frequency lift</h3><p>Relevant, conversational prompts for everyday needs—fare, lunch, tokens, bundles—could bring more useful M-Pesa moments into customers’ daily routines.</p><p style="margin-top:12px"><strong>Measure:</strong> incremental weekly transactions per active customer.</p></article>
+        <article class="metric"><span class="metric-icon">📲</span><h3>My OneApp daily retention</h3><p>A personalized voice-and-chat co-pilot can create a reason to return beyond sending money, while keeping the experience accessible across literacy and comfort levels.</p><p style="margin-top:12px"><strong>Measure:</strong> daily active use, repeat sessions, and task completion.</p></article>
+        <article class="metric"><span class="metric-icon">🌱</span><h3>Ziidi AUM growth</h3><p>Opt-in round-ups and transparent, customer-approved sweeps can help users discover saving and investment journeys without obscuring choice or risk.</p><p style="margin-top:12px"><strong>Measure:</strong> opted-in balances, retention, and informed conversion.</p></article>
+        <article class="metric"><span class="metric-icon">🛡️</span><h3>Fraud reduction via Voice Biometrics</h3><p>Step-up voice verification, backed by PIN and strong fraud controls, could add a useful signal for sensitive actions. Voice alone should never be treated as infallible.</p><p style="margin-top:12px"><strong>Measure:</strong> confirmed fraud loss, false accepts, and accessibility impact.</p></article>
+      </div>
+      <aside class="pitch"><h3>Let’s build a safer, more human M-Pesa experience.</h3><p>I’m Faith Nyamai, creator of the M-Pesa Twin concept and prototype. I’d welcome the opportunity to share the demo, discuss customer research, and explore a responsible pilot with Safaricom’s My OneApp team.</p><p class="contact">Faith Nyamai • Concept &amp; Prototype Creator • For Everyday Kenyans</p><p class="help">This is an independent concept prototype and is not an official Safaricom product or offer.</p></aside>
+    </section>
   </main>
-  <footer class="border-t border-slate-800"><div class="max-w-6xl mx-auto px-4 py-6 text-xs text-slate-500 space-y-2"><p>M-Pesa Twin is an independent concept prototype by Faith Nyamai and is not an official Safaricom product.</p><p>Demo balances and actions are simulated. No real payments or investments are made.</p></div></footer>
+  <footer class="footer"><div class="wrap"><p>M-Pesa Twin is an independent concept prototype by Faith Nyamai and is not affiliated with, endorsed by, or operated by Safaricom PLC. No real payments, investments, tokens, or voice biometrics are performed. Voiceprint authentication is simulated locally for demonstration and is not production-grade security.</p><p>Built as a concept for everyday Kenyans • Demo balances reset in your browser session.</p></div></footer>
+  <div id="confirmation" class="toast" role="alertdialog" aria-modal="true" aria-labelledby="receipt-title" aria-describedby="receipt-message" hidden><div class="receipt"><div class="receipt-icon">✓</div><h2 id="receipt-title">M-Pesa confirmation</h2><p id="receipt-message"></p><p id="receipt-meta" class="receipt-meta"></p><div class="receipt-actions"><button type="button" id="receipt-close" class="btn btn-green">Done</button></div></div></div>
   <script>
-    const initialBalances = { mpesa: 4850, fare: 1500, ziidi: 1200, kplc: 120 };
-    let balances = { ...initialBalances };
-    const presets = {
-      "preset-faith": { pitch: 1.18, rate: 0.92, lang: "en-KE" },
-      "preset-classic": { pitch: 1, rate: 1, lang: "en-KE" },
-      "preset-baraka": { pitch: 0.78, rate: 0.9, lang: "en-KE" }
-    };
-    const voiceSelect = document.getElementById("voice-select");
-    const numberFormat = new Intl.NumberFormat("en-KE");
-    let deviceVoices = [];
-    let activeRecognition = null;
-    let recognitionFinishedByCommand = false;
+    (() => {
+      const initialBalances = { mpesa: 4850, fare: 1500, ziidi: 1200, kplc: 120, bundles: 0, pochi: 0 };
+      let balances = { ...initialBalances };
+      let isUnlocked = false;
+      let unlockTimer = null;
+      const numberFormat = new Intl.NumberFormat('en-KE');
+      const presets = {
+        'preset-faith': { pitch: 1.18, rate: .92, lang: 'en-KE', voice: null },
+        'preset-classic': { pitch: 1, rate: 1, lang: 'en-KE', voice: null },
+        'preset-baraka': { pitch: .78, rate: .9, lang: 'en-KE', voice: null }
+      };
+      const $ = (id) => document.getElementById(id);
+      const voiceSelect = $('voice-select');
+      let deviceVoices = [];
+      let activeRecognition = null;
+      let recognitionEndedByCommand = false;
 
-    function formatAmount(amount) { return numberFormat.format(amount); }
-    function updateBalances() {
-      document.getElementById("bal-mpesa").textContent = formatAmount(balances.mpesa);
-      document.getElementById("bal-fare").textContent = formatAmount(balances.fare);
-      document.getElementById("bal-ziidi").textContent = formatAmount(balances.ziidi);
-      document.getElementById("bal-kplc").textContent = formatAmount(balances.kplc);
-    }
-    function selectedVoiceSettings() {
-      const value = voiceSelect.value;
-      if (presets[value]) return { ...presets[value], voice: null };
-      const voice = deviceVoices.find((item) => item.voiceURI === value) || null;
-      return { pitch: 1, rate: 1, lang: voice?.lang || "en-KE", voice };
-    }
-    function speakText(text) {
-      if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
-      const settings = selectedVoiceSettings();
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.pitch = settings.pitch;
-      utterance.rate = settings.rate;
-      utterance.lang = settings.lang;
-      if (settings.voice) utterance.voice = settings.voice;
-      window.speechSynthesis.speak(utterance);
-    }
-    function populateDeviceVoices() {
-      if (!("speechSynthesis" in window) || typeof window.speechSynthesis.getVoices !== "function") return;
-      const currentValue = voiceSelect.value;
-      try { deviceVoices = window.speechSynthesis.getVoices() || []; } catch { deviceVoices = []; }
-      voiceSelect.querySelectorAll("option[data-device-voice]").forEach((option) => option.remove());
-      deviceVoices.forEach((voice) => {
-        const option = document.createElement("option");
-        option.value = voice.voiceURI;
-        option.textContent = `Device — ${voice.name}${voice.lang ? ` (${voice.lang})` : ""}`;
-        option.dataset.deviceVoice = "true";
-        voiceSelect.append(option);
-      });
-      if ([...voiceSelect.options].some((option) => option.value === currentValue)) voiceSelect.value = currentValue;
-    }
-    function setAssistantMessage(message, shouldSpeak = true) {
-      document.getElementById("ai-response").textContent = message;
-      if (shouldSpeak) speakText(message);
-    }
-    function addActivity(title, description, amount, amountClass = "text-emerald-400") {
-      const log = document.getElementById("activity-log");
-      const item = document.createElement("div");
-      item.className = "p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs";
-      const titleEl = document.createElement("b"); titleEl.textContent = title;
-      const descriptionEl = document.createElement("p"); descriptionEl.className = "text-slate-400"; descriptionEl.textContent = `${description} • ${amount}`;
-      item.append(titleEl, descriptionEl); log.prepend(item);
-      while (log.children.length > 6) log.lastElementChild.remove();
-    }
-    function runCommand(command) {
-      let message;
-      if (command === "stima") {
-        if (balances.mpesa < 700) message = "Balance haitoshi for this split. No action was made—please review your available funds.";
-        else {
-          balances.mpesa -= 700; balances.ziidi += 200; balances.kplc += 500; updateBalances();
-          message = "Sawa, Faith! KSh 500 ya stima imeongezwa kwa tokens, na KSh 200 imewekwa kwa Ziidi. KSh 700 imetolewa kwa jumla. Hii ni demo tu—hakuna malipo halisi.";
-          addActivity("Stima + Ziidi Split", "KPLC +500 units • KSh 200 to Ziidi", "−KSh 700", "text-amber-400");
+      function money(amount) { return numberFormat.format(Math.max(0, Math.round(amount))); }
+      function updateBalances() {
+        $('bal-mpesa').textContent = money(balances.mpesa);
+        $('bal-fare').textContent = money(balances.fare);
+        $('bal-ziidi').textContent = money(balances.ziidi);
+        $('bal-kplc').textContent = money(balances.kplc);
+      }
+      function selectedVoiceSettings() {
+        const value = voiceSelect.value;
+        if (presets[value]) return presets[value];
+        const voice = deviceVoices.find(v => v.voiceURI === value) || null;
+        return { pitch: 1, rate: 1, lang: voice?.lang || 'en-KE', voice };
+      }
+      function speakText(text) {
+        if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+        const settings = selectedVoiceSettings();
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.pitch = settings.pitch; utterance.rate = settings.rate; utterance.lang = settings.lang;
+        if (settings.voice) utterance.voice = settings.voice;
+        window.speechSynthesis.speak(utterance);
+      }
+      function populateDeviceVoices() {
+        if (!('speechSynthesis' in window) || typeof window.speechSynthesis.getVoices !== 'function') return;
+        const current = voiceSelect.value;
+        try { deviceVoices = window.speechSynthesis.getVoices() || []; } catch { deviceVoices = []; }
+        voiceSelect.querySelectorAll('option[data-device-voice]').forEach(option => option.remove());
+        deviceVoices.forEach(voice => {
+          const option = document.createElement('option'); option.value = voice.voiceURI;
+          option.textContent = `Device — ${voice.name}${voice.lang ? ` (${voice.lang})` : ''}`;
+          option.dataset.deviceVoice = 'true'; voiceSelect.append(option);
+        });
+        if ([...voiceSelect.options].some(option => option.value === current)) voiceSelect.value = current;
+      }
+      function setMessage(message, shouldSpeak = true) {
+        $('ai-response').textContent = message;
+        if (shouldSpeak) speakText(message);
+      }
+      function addActivity(title, description, amount) {
+        const item = document.createElement('div'); item.className = 'vault';
+        const titleEl = document.createElement('span'); titleEl.textContent = title;
+        const detail = document.createElement('strong'); detail.textContent = `${description} • ${amount}`;
+        item.append(titleEl, detail); $('activity-log').prepend(item);
+        while ($('activity-log').children.length > 6) $('activity-log').lastElementChild.remove();
+      }
+      function setLockState(unlocked, reason = '') {
+        isUnlocked = unlocked;
+        clearTimeout(unlockTimer);
+        $('lock-status').textContent = unlocked ? `🔓 Twin unlocked${reason ? ` — ${reason}` : ''}. Payment authorization is active for 2 minutes.` : '🔒 Twin locked — unlock by voice phrase or backup PIN.';
+        if (unlocked) unlockTimer = setTimeout(() => setLockState(false), 120000);
+      }
+      function showReceipt(message, meta = 'Simulated confirmation • No real payment was sent') {
+        $('receipt-message').textContent = message;
+        $('receipt-meta').textContent = meta;
+        $('confirmation').hidden = false;
+        $('receipt-close').focus();
+      }
+      function complete(message, title, amount, shouldReceipt = true) {
+        setMessage(message, true);
+        if (title) addActivity(title, 'Twin demo action', amount || 'Updated');
+        if (shouldReceipt) showReceipt(message);
+        $('phone-screen').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      function amountFromText(text, fallback) {
+        const match = text.match(/(?:ksh|kes|shillings?|bob)?\s*(\d[\d,]*(?:\.\d{1,2})?)/i);
+        if (!match) return fallback;
+        const parsed = Number(match[1].replace(/,/g, ''));
+        return Number.isFinite(parsed) && parsed > 0 ? Math.round(parsed) : fallback;
+      }
+      function hasAmount(text) { return /\d/.test(text); }
+      function unlockByVoice(text) {
+        const enabled = $('voiceprint-toggle').checked;
+        if (!enabled) return false;
+        if (/\b(unlock|fungua|fungulia)\b.{0,30}\b(twin|mpesa|m-pesa|faith|nyamai)\b|\b(faith nyamai|unlock twin|fungua twin)\b/i.test(text)) {
+          setLockState(true, 'voice passphrase accepted');
+          complete('Sawa, voice passphrase accepted. M-Pesa Twin is unlocked for two minutes.', 'Voiceprint Unlock', '', false);
+          $('mic-status').textContent = 'Voiceprint phrase accepted. Twin unlocked for 2 minutes.';
+          return true;
         }
-      } else if (command === "fare") {
-        if (balances.fare < 100) message = "Fare Vault balance haitoshi. No fare was unlocked—review your protected balance first.";
-        else { balances.fare -= 100; updateBalances(); message = "Fare ya KSh 100 ya Ruaka to CBD imefunguliwa kutoka Fare Vault yako. Safe trip, Faith!"; addActivity("Commute Fare Unlocked", "Ruaka to CBD • from Fare Vault", "−KSh 100", "text-amber-400"); }
-      } else if (command === "split") {
-        if (balances.mpesa < 640) message = "Balance haitoshi kulipia share yako ya KSh 640. No action was made.";
-        else { balances.mpesa -= 640; updateBalances(); message = "Bill ya KSh 3,200 imegawanywa kwa watu watano: KSh 640 kila mtu. Your share is simulated; no requests were sent."; addActivity("Nyama Choma Bill Split", "5 people • KSh 640 each", "−KSh 640", "text-amber-400"); }
-      } else message = "I can help with stima and Ziidi, commute fare, or splitting a group bill. Try one of those requests.";
-      setAssistantMessage(message);
-      document.getElementById("phone-screen").scrollIntoView({ behavior: "smooth", block: "center" });
-      return message;
-    }
-    function commandFromText(text) {
-      const request = text.toLowerCase();
-      if (/stima|kplc|ziidi|token/.test(request)) return "stima";
-      if (/fare|matatu|commute|ruaka|cbd/.test(request)) return "fare";
-      if (/split|bill|nyama|choma|friends|mabeshte/.test(request)) return "split";
-      return "unknown";
-    }
-    // Shared by recognized speech and the typed fallback so both take the same command path and speak the same reply.
-    function handleCommandText(text) {
-      const cleanText = text.trim();
-      if (!cleanText) return;
-      document.getElementById("mic-status").textContent = `Command: ${cleanText}`;
-      runCommand(commandFromText(cleanText));
-    }
-    function startVoiceRecognition() {
-      // Cancel queued/current assistant speech before opening the microphone.
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const status = document.getElementById("mic-status");
-      if (!Recognition) {
-        status.textContent = "Speech recognition is not supported in this browser. Please type your command instead.";
-        return;
+        return false;
       }
-      try {
-        const recognition = new Recognition();
-        activeRecognition = recognition;
-        recognitionFinishedByCommand = false;
-        recognition.lang = "en-KE";
-        recognition.interimResults = true;
-        status.textContent = "🎙️ Listening... say your command";
-        recognition.onresult = (event) => {
-          let transcript = "";
-          let finalTranscript = "";
-          for (let i = event.resultIndex; i < event.results.length; i++) {
-            const piece = event.results[i][0].transcript;
-            transcript += piece;
-            if (event.results[i].isFinal) finalTranscript += piece;
-          }
-          if (transcript) status.textContent = `🎙️ Listening... ${transcript}`;
-          if (finalTranscript.trim()) {
-            recognitionFinishedByCommand = true;
-            status.textContent = `Heard: ${finalTranscript.trim()}`;
-            handleCommandText(finalTranscript);
-            recognition.stop();
-          }
-        };
-        recognition.onerror = (event) => {
-          status.textContent = `Speech recognition error: ${event.error}`;
-          activeRecognition = null;
-        };
-        recognition.onend = () => {
-          if (!recognitionFinishedByCommand && status.textContent.startsWith("🎙️ Listening")) {
-            status.textContent = "Speech recognition stopped.";
-          }
-          if (activeRecognition === recognition) activeRecognition = null;
-        };
-        // Keep start() directly in this user-click call stack for Android Chrome's microphone permission gesture.
-        recognition.start();
-      } catch (error) {
-        status.textContent = `Speech recognition error: ${error.message || error}`;
-        activeRecognition = null;
+      function paymentGuard() {
+        if (isUnlocked) return true;
+        const message = 'Twin is locked. Say “unlock Twin” or “Faith Nyamai” using the microphone, or enter backup PIN 1234 before authorizing a payment.';
+        setMessage(message); $('mic-status').textContent = '🔒 Payment not made — unlock Twin first.';
+        showReceipt(message, 'Authorization required • No balance changed');
+        return false;
       }
-    }
-    document.getElementById("speak-to-mpesa").addEventListener("click", startVoiceRecognition);
-    document.querySelectorAll("button[data-command]").forEach((button) => button.addEventListener("click", () => runCommand(button.dataset.command)));
-    document.getElementById("command-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const input = document.getElementById("command-input");
-      handleCommandText(input.value);
-      input.value = "";
-    });
-    document.getElementById("reset-demo").addEventListener("click", () => {
-      balances = { ...initialBalances }; updateBalances();
-      document.getElementById("activity-log").replaceChildren();
-      addActivity("Weekly Fare Shield Locked", "Auto-protected every Monday", "KSh 1,500");
-      addActivity("Pulse Round-Up Sweep", "Moved spare change to Ziidi", "+KSh 85");
-      setAssistantMessage("Balances and KPLC tokens are reset. Niko ready, Faith!");
-    });
-    document.getElementById("test-voice").addEventListener("click", () => setAssistantMessage("Habari, Faith! This is your selected M-Pesa Twin voice. Karibu."));
-    populateDeviceVoices();
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.addEventListener?.("voiceschanged", populateDeviceVoices);
-      window.addEventListener("load", populateDeviceVoices, { once: true });
-    }
+      function commandFromText(text) {
+        const s = text.toLowerCase();
+        if (/\bbalance\b|how much|salio|check funds|account yangu/.test(s)) return 'balance';
+        if (/\b(stima|kplc|token|luku)\b/.test(s)) return 'stima';
+        if (/\b(bundle|bundles|data|tunukiwa|internet)\b/.test(s)) return 'bundles';
+        if (/\b(ziidi|wekeza|invest|sweep|yield)\b/.test(s)) return 'ziidi';
+        if (/\b(pochi|business|biashara|lunch|split|bill|chama|mabeshte)\b/.test(s)) return 'pochi';
+        if (/\b(lipa|pay|buy|nunua|merchant|till)\b/.test(s)) return 'lipa';
+        if (/\b(tuma|send|transfer|ongeza|pay|to\s+\d{7,})\b/.test(s)) return 'send';
+        if (/\bfare\b|matatu|commute|ruaka|cbd/.test(s)) return 'fare';
+        return 'unknown';
+      }
+      function runCommand(command, rawText = '', source = 'typed') {
+        const text = rawText.toLowerCase();
+        const amount = amountFromText(rawText, command === 'stima' ? 500 : command === 'ziidi' ? 200 : command === 'bundles' ? 100 : command === 'pochi' ? 640 : command === 'lipa' ? 250 : command === 'fare' ? 100 : 100);
+        if (command === 'balance') {
+          const reply = `Your M-Pesa balance is KSh ${money(balances.mpesa)}. Ziidi has KSh ${money(balances.ziidi)} and your KPLC token wallet has KSh ${money(balances.kplc)}.`;
+          complete(reply, 'Balance check', 'No debit', false); return;
+        }
+        if (command === 'unknown') {
+          const reply = 'I can help with tuma/send, Lipa na M-Pesa, KPLC stima, bundles, Ziidi, Pochi, fare, or balance. Add an amount, for example “tuma 250”.';
+          setMessage(reply); return;
+        }
+        if (!paymentGuard()) return;
+        if (command === 'stima' && !hasAmount(rawText)) {
+          const total = 700;
+          if (balances.mpesa < total) return complete('Balance haitoshi for this demo split. No action was made.', null, null, true);
+          balances.mpesa -= total; balances.kplc += 500; balances.ziidi += 200; updateBalances();
+          return complete('Sawa! KSh 500 ya stima imeongezwa kwa token wallet, na KSh 200 imewekwa kwa Ziidi. KSh 700 imetolewa kwa jumla. Demo tu—hakuna malipo halisi.', 'Stima + Ziidi Split', '−KSh 700');
+        }
+        if (command === 'fare') {
+          if (balances.fare < amount) return complete('Fare Vault balance haitoshi. No fare was unlocked.', null, null, true);
+          balances.fare -= amount; updateBalances(); return complete(`Fare ya KSh ${money(amount)} imefunguliwa kutoka Fare Vault yako. Safe trip, Faith!`, 'Commute Fare Unlocked', `−KSh ${money(amount)}`);
+        }
+        if (command === 'ziidi') {
+          if (balances.mpesa < amount) return complete('M-Pesa balance haitoshi. No Ziidi transfer was made.', null, null, true);
+          balances.mpesa -= amount; balances.ziidi += amount; updateBalances(); return complete(`KSh ${money(amount)} imehamishwa kutoka demo M-Pesa balance kwenda Ziidi. Returns are not guaranteed.`, 'Ziidi Wealth Transfer', `−KSh ${money(amount)}`);
+        }
+        if (command === 'stima') {
+          if (balances.mpesa < amount) return complete('M-Pesa balance haitoshi for this KPLC demo top-up. No action was made.', null, null, true);
+          balances.mpesa -= amount; balances.kplc += amount; updateBalances(); return complete(`KPLC demo token wallet imeongezwa KSh ${money(amount)}. This is a simulated top-up only.`, 'KPLC Stima Top-up', `−KSh ${money(amount)}`);
+        }
+        if (command === 'bundles') {
+          if (balances.mpesa < amount) return complete('M-Pesa balance haitoshi for these demo bundles. No action was made.', null, null, true);
+          balances.mpesa -= amount; balances.bundles += amount; updateBalances(); return complete(`Tunukiwa demo bundle ya KSh ${money(amount)} imeongezwa. Hakuna bundle halisi iliyonunuliwa.`, 'Tunukiwa Bundles', `−KSh ${money(amount)}`);
+        }
+        if (command === 'pochi') {
+          if (balances.mpesa < amount) return complete('M-Pesa balance haitoshi for this Pochi demo action. No action was made.', null, null, true);
+          balances.mpesa -= amount; balances.pochi += amount; updateBalances(); return complete(`Pochi la Biashara demo imepokea KSh ${money(amount)}. ${/split|bill|lunch|mabeshte/.test(text) ? 'Group split recorded in this simulator.' : 'No real merchant was paid.'}`, 'Pochi la Biashara', `−KSh ${money(amount)}`);
+        }
+        if (command === 'lipa' || command === 'send') {
+          if (balances.mpesa < amount) return complete('M-Pesa balance haitoshi. No transfer was made.', null, null, true);
+          balances.mpesa -= amount; updateBalances();
+          const destination = command === 'send' ? 'recipient' : 'merchant';
+          return complete(`M-Pesa demo confirmation: KSh ${money(amount)} ${command === 'send' ? 'sent to' : 'paid to'} your simulated ${destination}. No real payment was sent.`, command === 'send' ? 'Send Money' : 'Lipa na M-Pesa', `−KSh ${money(amount)}`);
+        }
+      }
+      function handleCommandText(text, source = 'typed') {
+        const clean = text.trim(); if (!clean) return;
+        $('mic-status').textContent = `Command: ${clean}`;
+        if (source === 'voice' && unlockByVoice(clean)) return;
+        const command = commandFromText(clean);
+        runCommand(command, clean, source);
+      }
+      function handleQuickAction(action) {
+        const commands = { send: 'send 100', lipa: 'lipa 250', stima: 'stima 500', bundles: 'bundles 100', ziidi: 'ziidi 200', pochi: 'pochi 250' };
+        handleCommandText(commands[action] || '', 'tap');
+      }
+      function startVoiceRecognition() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Recognition) { $('mic-status').textContent = 'Speech recognition is not supported in this browser. Please type a command or use the PIN.'; return; }
+        try {
+          const recognition = new Recognition(); activeRecognition = recognition; recognitionEndedByCommand = false;
+          recognition.lang = 'en-KE'; recognition.interimResults = true; recognition.continuous = false;
+          $('mic-status').textContent = '🎙️ Listening... say “unlock Twin” or your command';
+          recognition.onresult = event => {
+            let interim = ''; let finalText = '';
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const piece = event.results[i][0].transcript; interim += piece;
+              if (event.results[i].isFinal) finalText += piece;
+            }
+            if (interim) $('mic-status').textContent = `🎙️ Listening... ${interim}`;
+            if (finalText.trim()) { recognitionEndedByCommand = true; $('mic-status').textContent = `Heard: ${finalText.trim()}`; handleCommandText(finalText, 'voice'); recognition.stop(); }
+          };
+          recognition.onerror = event => { $('mic-status').textContent = `Speech recognition error: ${event.error}. You can type instead.`; activeRecognition = null; };
+          recognition.onend = () => { if (!recognitionEndedByCommand && $('mic-status').textContent.startsWith('🎙️ Listening')) $('mic-status').textContent = 'Speech recognition stopped.'; if (activeRecognition === recognition) activeRecognition = null; };
+          recognition.start();
+        } catch (error) { $('mic-status').textContent = `Speech recognition error: ${error.message || error}`; activeRecognition = null; }
+      }
+      document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('click', () => {
+        document.querySelectorAll('[role="tab"]').forEach(item => { const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; });
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.hidden = panel.id !== tab.getAttribute('aria-controls'));
+      }));
+      document.querySelectorAll('[role="tab"]').forEach(tab => tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault(); const tabs = [...document.querySelectorAll('[role="tab"]')]; let i = tabs.indexOf(tab);
+        if (event.key === 'ArrowRight') i = (i + 1) % tabs.length; else if (event.key === 'ArrowLeft') i = (i - 1 + tabs.length) % tabs.length; else if (event.key === 'Home') i = 0; else i = tabs.length - 1;
+        tabs[i].focus(); tabs[i].click();
+      }));
+      $('speak-to-mpesa').addEventListener('click', startVoiceRecognition);
+      $('command-form').addEventListener('submit', event => { event.preventDefault(); handleCommandText($('command-input').value); $('command-input').value = ''; });
+      document.querySelectorAll('[data-command]').forEach(button => button.addEventListener('click', () => {
+        const examples = { stima: 'stima', fare: 'fare', split: 'pochi split bill', ziidi: 'ziidi 200' };
+        handleCommandText(examples[button.dataset.command] || button.dataset.command, 'tap');
+      }));
+      document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => handleQuickAction(button.dataset.action)));
+      $('pin-unlock').addEventListener('click', () => {
+        if ($('backup-pin').value === '1234') { setLockState(true, 'backup PIN accepted'); $('backup-pin').value = ''; setMessage('PIN accepted. M-Pesa Twin is unlocked for two minutes.'); $('mic-status').textContent = 'Backup PIN accepted. Twin unlocked for 2 minutes.'; }
+        else { setLockState(false); $('mic-status').textContent = 'Incorrect demo PIN. Try 1234.'; setMessage('PIN did not match. Twin remains locked.'); }
+      });
+      $('backup-pin').addEventListener('keydown', event => { if (event.key === 'Enter') $('pin-unlock').click(); });
+      $('lock-now').addEventListener('click', () => { setLockState(false); $('mic-status').textContent = 'Twin locked.'; setMessage('M-Pesa Twin is locked.'); });
+      $('voiceprint-toggle').addEventListener('change', event => { $('mic-status').textContent = event.target.checked ? 'Voice passphrase unlock is enabled. Twin remains locked until authenticated.' : 'Voice passphrase matching disabled. Use backup PIN 1234; payments remain locked until authenticated.'; });
+      $('receipt-close').addEventListener('click', () => { $('confirmation').hidden = true; });
+      $('confirmation').addEventListener('click', event => { if (event.target === $('confirmation')) $('confirmation').hidden = true; });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !$('confirmation').hidden) $('confirmation').hidden = true; });
+      $('reset-demo').addEventListener('click', () => {
+        balances = { ...initialBalances }; updateBalances(); $('activity-log').replaceChildren();
+        addActivity('Weekly Fare Shield Locked', 'Auto-protected every Monday', 'KSh 1,500'); addActivity('Pulse Round-Up Sweep', 'Moved spare change to Ziidi', '+KSh 85');
+        setLockState(false); setMessage('Balances and KPLC tokens are reset. Niko ready, Faith!'); $('mic-status').textContent = 'Demo reset. Twin locked — unlock before a payment.';
+      });
+      $('test-voice').addEventListener('click', () => setMessage('Habari, Faith! This is your selected M-Pesa Twin voice. Karibu.'));
+      populateDeviceVoices();
+      if ('speechSynthesis' in window) { window.speechSynthesis.addEventListener?.('voiceschanged', populateDeviceVoices); window.addEventListener('load', populateDeviceVoices, { once: true }); }
+      updateBalances();
+    })();
   </script>
 </body>
 </html>
